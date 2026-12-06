@@ -1,6 +1,6 @@
 // SV-Agent · 歌词视频插件（v3 视频，2026-10-01）
 //
-// 在 DSH 的对话里「做歌词视频」→ 后台跑 Python Worker（sv-bridge/worker/video_run.py）→ 项目的 视频\vNN\ 出成片（mp4）+ 剪映草稿 → 交付。
+// 在 DSH 的对话里「做歌词视频」→ 后台跑 Python Worker（配置里的 worker；12-06 起是插件仓库 SV-Agent-Plugins/worker/video_run.py）→ 项目的 视频\vNN\ 出成片（mp4）+ 剪映草稿 → 交付。
 // 创作者 10-01 定：先做歌词视频（图 + 逐字歌词字幕 + 轻微动效）；只用他给的图；剪映草稿 + 一份成片；
 //                  草稿放进剪映的草稿文件夹，只新建「SV-Agent_<歌名>_vNN」，不碰他已有的草稿。
 //

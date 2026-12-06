@@ -131,7 +131,7 @@
       config:
         root: E:/sv-agent-workspace
         store: E:/sv-agent-data/snapshots
-# sv-cover（阶段 3）：对话里翻唱 → 后台跑 sv-bridge/worker/cover_run.py（包进沙箱）→ rNN 出 .svp 并交付；
+# sv-cover（阶段 3）：对话里翻唱 → 后台跑 SV-Agent-Plugins/worker/cover_run.py（12-06 前是 sv-bridge/worker 里的旧副本）→ rNN 出 .svp 并交付；
 # 跑的时候让出本地大模型、跑完载回（创作者 10-01 定）；歌词从创作者以「歌词：」开头的消息里原样取
     - id: sv-cover
       name: E:/sv-bridge/dsh/plugins/sv-cover/index.js
@@ -139,7 +139,7 @@
         root: E:/sv-agent-workspace
         store: E:/sv-agent-data/snapshots
         python: G:/miniconda/python.exe
-        worker: E:/sv-bridge/worker/cover_run.py
+        worker: E:/SV-Agent-Plugins/worker/cover_run.py   # 12-06 起用插件仓库那份（SV-Agent-Lab/SV-Agent-Plugins）；本机配置在 ~/.sv-agent/config.json
         # 10-01 实测：Vocal2Midi 听写（Qwen3-ASR）写死了另起进程（multiprocessing），Windows 上走命名管道，DSH 沙箱不许开命名管道 → WinError 5。
         # 所以 Worker 不进沙箱：它是我们自己的固定流程（模型只给来源 / 用不用歌词，插件先校验），只往这首歌的项目文件夹里写；插件本身也不在沙箱里
         sandbox: false
@@ -156,14 +156,14 @@
         root: E:/sv-agent-workspace
         store: E:/sv-agent-data/memory
         artifacts: E:/sv-agent-data/snapshots
-# sv-video（视频，10-01）：对话里给图和成品音频 → 后台跑 sv-bridge/worker/video_run.py → 项目的 视频\vNN 出 1080p 成片，剪映里出新草稿「SV-Agent_<歌名>_vNN」。
+# sv-video（视频，10-01）：对话里给图和成品音频 → 后台跑 SV-Agent-Plugins/worker/video_run.py → 项目的 视频\vNN 出 1080p 成片，剪映里出新草稿「SV-Agent_<歌名>_vNN」。
 # 创作者 10-01 定：先做歌词视频；只用他给的图；剪映草稿 + 一份成片；草稿只新建、不碰他已有的
     - id: sv-video
       name: E:/sv-bridge/dsh/plugins/sv-video/index.js
       config:
         root: E:/sv-agent-workspace
         python: G:/miniconda/python.exe
-        worker: E:/sv-bridge/worker/video_run.py
+        worker: E:/SV-Agent-Plugins/worker/video_run.py   # 12-06 起用插件仓库那份
         drafts: G:/JianyingPro Drafts     # 剪映的草稿文件夹；插件定版本号、拦写用它，也传给 Worker（--drafts），只这一处
         sandbox: false                    # 草稿文件夹在工作区外面，沙箱写不进去；Worker 是固定流程，参数插件先校验
 # 选目录用网页里的浏览器（browse），不用原生对话框：本机 + Windows 时自动选 native，会在创作者桌面上弹 Windows 选文件夹窗口

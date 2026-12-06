@@ -1,6 +1,6 @@
 // SV-Agent · Cover Skill 插件（v3 阶段 3，2026-10-01）
 //
-// 在 DSH 的对话里「翻唱这首」→ 后台跑 Python Worker（sv-bridge/worker/cover_run.py：M1 的 9 步串成一条）→ 项目里的 rNN\ 出 .svp → 交付。
+// 在 DSH 的对话里「翻唱这首」→ 后台跑 Python Worker（配置里的 worker；12-06 起是插件仓库 SV-Agent-Plugins/worker/cover_run.py：M1 的 9 步串成一条）→ 项目里的 rNN\ 出 .svp → 交付。
 // 创作者 10-01 定：歌词贴在对话里（以「歌词：」开头），插件原样取、不让模型重抄；跑的时候让出本地大模型，跑完自动载回；
 //                  分离用显卡；声库默认星尘。
 //
