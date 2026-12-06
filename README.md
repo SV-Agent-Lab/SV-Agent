@@ -2,6 +2,15 @@
 
 个人虚拟歌手创作助手（Synthesizer V + FL Studio）。只为一件事：**让作者更好、更快地出歌**。
 
+> **12-06 起分成两个仓库，都在组织 [SV-Agent-Lab](https://github.com/SV-Agent-Lab) 下面：**
+> - **这里（SV-Agent）是 agent**：个人创作工作台的需求、DSH 插件、文档
+> - **工具和 skill 在 [SV-Agent-Lab/SV-Agent-Plugins](https://github.com/SV-Agent-Lab/SV-Agent-Plugins)**：Claude Code 插件。翻唱扒谱、改完以后（削顶检查 / 拆轨 / 和声）、曲绘 PV、语谱图对节拍四个 skill，在 Claude Code 里两条命令装：
+>   ```
+>   /plugin marketplace add SV-Agent-Lab/SV-Agent-Plugins
+>   /plugin install sv-agent@sv-agent-lab
+>   ```
+>   工具代码（`worker/`、`spikes/` 里翻唱用的四个、`mv/`）连同提交历史一起拆过去了，以后在那边改；这里的那份先留着，DSH 插件还在用。
+
 ## 现在到哪了（2026-10-01）
 
 - **翻唱链路走通（M1）**：一首歌（Suno 分轨，或只有整首音频）→ SynthV 工程：主旋律带歌词、对好拍子，伴奏和原曲主唱放在工程里当参考。
