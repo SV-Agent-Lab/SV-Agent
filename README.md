@@ -9,7 +9,7 @@
 >   /plugin marketplace add SV-Agent-Lab/SV-Agent-Plugins
 >   /plugin install sv-agent@sv-agent-lab
 >   ```
->   工具代码（`worker/`、`spikes/` 里翻唱用的四个、`mv/`）连同提交历史一起拆过去了，以后在那边改；这里的那份先留着，DSH 插件还在用。
+>   工具代码（`worker/`、`spikes/` 里翻唱用的四个、`mv/`）连同提交历史一起拆过去了，以后只在那边改；DSH 插件也改成调那边的（12-06），这里的旧副本已经删掉（历史里还在）。
 
 ## 现在到哪了（2026-10-01）
 
@@ -30,7 +30,7 @@
   后台 3–5 分钟出 1080p 成片（歌词逐字变色，时间从 SV 工程来；自动核对成品音频比工程晚几秒、字幕跟着平移）和一份剪映草稿（剪映里接着改）—— 见 [docs/v3/s10-video.md](docs/v3/s10-video.md)。
   特效字幕默认「可爱」，还有「凌厉」；画面可以是图，也可以是循环的视频底片；字只放在画面空的那一边、不压人物；可以指定不出字幕的词
 - **第一首完整走通（10-03）**：《怪物》从翻唱、作者在 SV 里改、加八度和声（`worker/add_octave_harmony.py`）、出视频，到发 B 站 —— 见 [docs/v3/guaiwu-end-to-end.md](docs/v3/guaiwu-end-to-end.md)
-- **第一首代码画的 MV（10-03）**：照 [pdoom-video](https://github.com/mexicat/pdoom-video) 的引擎（`mv/`），按句意一句一页画《逃跑的天使》「小天使的人间手账」（1080p60、带运动模糊），作者已投 B 站 —— 见 [docs/v3/mv-escape-angel.md](docs/v3/mv-escape-angel.md)、[mv/README.md](mv/README.md)
+- **第一首代码画的 MV（10-03）**：照 [pdoom-video](https://github.com/mexicat/pdoom-video) 的引擎（`mv/`），按句意一句一页画《逃跑的天使》「小天使的人间手账」（1080p60、带运动模糊），作者已投 B 站 —— 见 [docs/v3/mv-escape-angel.md](docs/v3/mv-escape-angel.md)、插件仓库的 [mv/README.md](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/blob/main/mv/README.md)
 - **10-03 → 12-06 照这套流程投了十几首翻唱**（星尘、海伊；单人、对唱、带念白 / 回声的都有），每首你在 SV 里改一遍就发。
   后半程每首都在手动重复的四步收成了命令（12-06）：导出削顶检查 + 自动降增益、曲绘 PV 一条命令、对唱拆轨 / 回声念白弱轨、挑八度拿原唱再验 —— 见 [docs/v3/s11-tools.md](docs/v3/s11-tools.md)
 
@@ -57,7 +57,7 @@
 ```
 
 一首约 11–18 分钟机器时间（分离换显卡以后约 75 秒；最慢的是找拍子，单线程 9–17 分钟），不用人看着；
-9 步串成了一条命令 [worker/cover_run.py](worker/cover_run.py)，平时在 DSH 里一句话调起（[dsh/plugins/sv-cover/](dsh/plugins/sv-cover)）。
+9 步串成了一条命令 [worker/cover_run.py](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/blob/main/worker/cover_run.py)（在插件仓库），平时在 DSH 里一句话调起（[dsh/plugins/sv-cover/](dsh/plugins/sv-cover)）。
 
 ### 10-01 在 DSH 里翻的六首
 
@@ -115,7 +115,7 @@
 ## 怎么复现
 
 探针代码在 [spikes/](spikes)，是一次性验证代码，**里面写死了本机路径**（`E:/sv-agent-data/…`），要改成你自己的。
-一首歌一条命令：[worker/cover_run.py](worker/cover_run.py)（本机的程序和模型路径都在 [worker/cover_config.json](worker/cover_config.json)，换机器只改它；用法见 [worker/README.md](worker/README.md)）。
+一首歌一条命令：插件仓库的 [worker/cover_run.py](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/blob/main/worker/cover_run.py)（本机的程序和模型路径在 `~/.sv-agent/config.json`，模板是 [config.example.json](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/blob/main/config.example.json)；先跑 `python worker/run.py doctor` 体检；用法见 [worker/README.md](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/blob/main/worker/README.md)）。
 日语歌词的读音借用 fugashi + unidic-lite（Vocal2Midi 要的 pyopenjtalk 在 Windows 上没有现成的包）。
 
 | 要准备的 | 从哪来 |
@@ -126,11 +126,11 @@
 | Qwen3-ASR-1.7B-DML | Hugging Face `xian-taidu/Qwen3-ASR-1.7B-DML` |
 | llama.cpp 的 Windows DLL | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/releases) **b9174**：Vocal2Midi 写死了结构体，只有 2026-01-08 到 05-11 之间的版本对得上 |
 | audio-separator + 两个分离模型 | [karaokenerds/python-audio-separator](https://github.com/karaokenerds/python-audio-separator)（MIT，用的 0.47.0）；模型第一次用时自动下载（`vocals_mel_band_roformer.ckpt`、`mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt`） |
-| basic-pitch | SynthVCopilot pi-agent 的 pi-audio 环境（Python 3.11；numpy 要钉 1.26.4） |
+| basic-pitch | [spotify/basic-pitch](https://github.com/spotify/basic-pitch)（Apache-2.0；Python 3.11 的环境，numpy 要钉 1.26.4；12-06 起直接调它，不再借 SynthVCopilot 的 pi-audio） |
 | yt-dlp、ffmpeg | 只有整首音频的歌：下载（不登录、只下音频）和转 wav |
 | Synthesizer V Studio 2 Pro + 声库 | 打开和渲染工程 |
 
-《傍晚》存成了基线：标签 `m1-melody-r05-baseline`，回归检查 `spikes/m1-02-harmony/regress_r05.py` 要求逐个音一模一样。
+《傍晚》存成了基线：标签 `m1-melody-r05-baseline`，回归检查（插件仓库的 [spikes/m1-02-harmony/regress_r05.py](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/blob/main/spikes/m1-02-harmony/regress_r05.py)）要求逐个音一模一样。
 
 v3 的平台（DSH）在本机怎么搭：补丁、启动脚本和换机器重搭的步骤在 [dsh/](dsh)，为什么这么搭见 [docs/v3/s0-dsh.md](docs/v3/s0-dsh.md)。
 
@@ -143,11 +143,7 @@ v3 的平台（DSH）在本机怎么搭：补丁、启动脚本和换机器重�
 | [docs/m1/](docs/m1) | 翻唱链路的站末材料：五首歌、失败案例、成本 |
 | [docs/v3/](docs/v3) | v3 各阶段的笔记（阶段 0：原样跑通 DSH；阶段 1：Project 插件；阶段 2：Artifact 插件；阶段 3–4：Cover Skill 和六首；阶段 6：创作记忆；阶段 10 提前：歌词视频） |
 | [dsh/](dsh) | DSH 本机配置的副本；我们自己写的 DSH 插件（[dsh/plugins/](dsh/plugins)：sv-project、sv-artifact、sv-cover、sv-memory、sv-video）和技能说明（[dsh/skills/](dsh/skills)） |
-| [worker/](worker) | Python Worker：翻唱（一首歌 → SynthV 工程）、歌词视频（工程 + 图 + 成品音频 → 成片 + 剪映草稿），各一条命令 |
-| [spikes/m1-01-voice-to-midi/](spikes/m1-01-voice-to-midi) | 扒谱：各种做法的对比、两个裁判、Vocal2Midi、分离、补段、作者定的规矩、一版一版写 SynthV 工程 |
-| [spikes/m1-02-harmony/](spikes/m1-02-harmony) | 叠唱检测、挑八度、基线与回归检查 |
-| [spikes/m1-03-lyrics/](spikes/m1-03-lyrics) | 按作者给的歌词修歌词 |
-| [spikes/m5-00-beat-grid/](spikes/m5-00-beat-grid) | 找拍子：从音频量速度、分段、小节线、速度表 |
+| [SV-Agent-Plugins](https://github.com/SV-Agent-Lab/SV-Agent-Plugins)（另一个仓库） | 工具和 skill：翻唱扒谱（[worker/](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/tree/main/worker) + [spikes/](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/tree/main/spikes) 里扒谱、挑八度、修歌词、找拍子四个）、改完以后、曲绘 PV（[mv/](https://github.com/SV-Agent-Lab/SV-Agent-Plugins/tree/main/mv)）、语谱图；12-06 连同历史从这里拆过去 |
 | [spikes/m2-01-local-llm/](spikes/m2-01-local-llm) | 本地大模型（Qwen3.8-27B）测速 |
 | [demo/傍晚/](demo/傍晚) | 演示：作者版 + AI 版 |
 
